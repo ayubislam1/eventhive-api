@@ -5,7 +5,19 @@ export const pool = new Pool({
   connectionString: config.databaseUrl,
 });
 
-export const intDB = async () => {
+let initPromise: Promise<void> | null = null;
+
+export const intDB = () => {
+  if (!initPromise) {
+    initPromise = createTables().catch((error) => {
+      initPromise = null;
+      throw error;
+    });
+  }
+  return initPromise;
+};
+
+const createTables = async () => {
   await pool.query(`CREATE TABLE IF NOT EXISTS users (
     id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
