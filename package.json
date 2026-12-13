@@ -10,7 +10,7 @@
     "start": "node dist/server.js"
   },
   "engines": {
-    "node": ">=22"
+    "node": "24.x"
   },
   "dependencies": {
     "@types/bcrypt": "^6.0.0",
