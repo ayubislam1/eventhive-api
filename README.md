@@ -2,7 +2,7 @@
 
 Backend for an event and ticket booking platform. Organizers can create events, and users can book tickets for those events and cancel them later.
 
-Live link: https://your-deployment-url.onrender.com
+Live link: https://eventhive-api-omega-taupe.vercel.app
 
 Interview video: https://drive.google.com/your-video-link
 
